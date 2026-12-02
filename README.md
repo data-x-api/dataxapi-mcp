@@ -53,6 +53,8 @@ That block goes in:
 | Gemini CLI | `gemini extensions install https://github.com/data-x-api/dataxapi-mcp` |
 | Codex | `~/.codex/config.toml`: `[mcp_servers.dataxapi]` with `command = "npx"`, `args = ["-y", "@dataxapi/mcp"]`, `env = { DATAXAPI_API_KEY = "dx_..." }` |
 
+In Codex, the plugin [data-x-api/codex-dataxapi](https://github.com/data-x-api/codex-dataxapi) adds the hosted server and a skill in two commands, and signs in with OAuth instead of a key; DeepSeek Harness has [data-x-api/dsh-dataxapi](https://github.com/data-x-api/dsh-dataxapi).
+
 Get a key: <https://dataxapi.com/console/keys/?ref=dataxapi-mcp>. Without one, `find`, `describe` and `account` status still work; a paid call answers with how to add a key, and nothing is charged.
 
 The package only forwards: tools, their descriptions and every answer come from the hosted server, so it never falls behind the catalog. A `call` without an `idempotency_key` gets one, so an answer lost on the way can be fetched again without paying twice.
