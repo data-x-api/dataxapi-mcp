@@ -19,7 +19,7 @@ from mcp.server.lowlevel import NotificationOptions, Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 DEFAULT_MCP_URL = "https://api.dataxapi.com/mcp"
 KEYS_URL = "https://dataxapi.com/console/keys/?ref=dataxapi-mcp-pypi"
 CALL_TIMEOUT_SECONDS = 180
@@ -29,7 +29,7 @@ def _key_needed(tool: str) -> str:
     return (
         f"{tool} needs a DataXAPI API key, and dataxapi-mcp was started without one: nothing was charged. "
         f'Add DATAXAPI_API_KEY to the "env" of the dataxapi server in your MCP client\'s config (make a key at {KEYS_URL}; '
-        "free trial: up to 333 calls, no card), then restart the client. find, describe and account status work without a key."
+        "free trial, no card), then restart the client. find, describe and account status work without a key."
     )
 
 

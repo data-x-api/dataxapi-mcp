@@ -4,20 +4,20 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dataxapi-mcp"
-version = "0.1.0"
-description = "DataXAPI's MCP server on stdio: public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, X, YouTube and more for Claude, Cursor and any MCP client. 抖音、小红书、公众号、视频号数据 MCP. Paid per call, errors are not charged."
+version = "0.1.1"
+description = "DataXAPI 本地 MCP 桥，连接远程服务查抖音、小红书、公众号、视频号、TikTok、X 和电商数据、AI 回答与引用、搜索、SEO、应用评价、招聘房产，支持生图和生视频任务。DataXAPI stdio bridge for Claude, Cursor and other MCP clients. Douyin, Xiaohongshu (RedNote), WeChat, TikTok, X, e-commerce, AI answers, search, SEO, app reviews, jobs, real estate, image and video generation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "DataXAPI", email = "support@dataxapi.com" }]
-keywords = ["mcp", "mcp-server", "dataxapi", "douyin", "xiaohongshu", "rednote", "wechat", "weibo", "bilibili", "zhihu", "tiktok", "social-media-api", "抖音", "小红书", "公众号"]
+keywords = ["mcp", "mcp-server", "dataxapi", "douyin", "xiaohongshu", "rednote", "wechat", "weibo", "bilibili", "zhihu", "tiktok", "social-media-api", "抖音", "小红书", "公众号", "ecommerce", "ai answers", "search", "seo", "app reviews", "jobs", "real estate", "image generation", "video generation"]
 classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Topic :: Internet"]
 dependencies = ["mcp>=1.9,<2", "anyio>=4"]
 
 [project.urls]
 Homepage = "https://dataxapi.com/?ref=pypi-dataxapi-mcp"
 Source = "https://github.com/data-x-api/dataxapi-mcp"
-Documentation = "https://dataxapi.com/mcp/"
+Documentation = "https://dataxapi.com/mcp/?ref=pypi-dataxapi-mcp"
 
 [project.scripts]
 dataxapi-mcp = "dataxapi_mcp:main"
