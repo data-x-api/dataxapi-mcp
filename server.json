@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.dataxapi/mcp",
   "title": "DataXAPI",
-  "description": "493 endpoints across 89 platforms including social media, e-commerce, SEO and AI. Pay per call.",
-  "version": "1.3.1",
+  "description": "Find product prices, social posts, search results and AI citations. Check prices before calling.",
+  "version": "1.3.2",
   "websiteUrl": "https://dataxapi.com/mcp/",
   "icons": [
     {
@@ -45,7 +45,7 @@
     {
       "registryType": "npm",
       "identifier": "@dataxapi/mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },
@@ -61,7 +61,7 @@
     {
       "registryType": "pypi",
       "identifier": "dataxapi-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

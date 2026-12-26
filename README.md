@@ -61,9 +61,9 @@ The package only forwards: tools, their descriptions and every answer come from 
 
 ## Tools
 
-The [catalog](https://dataxapi.com/apis/) covers 493 endpoints on 89 platforms in nine categories — Social media, Creators, Ads, E-commerce, Search and SEO, AI search and GEO, Apps and reviews, Jobs and real estate, AI images and video.
+Use the [live catalog](https://dataxapi.com/apis/?ref=gh-dataxapi-mcp) to check prices for tasks such as comparing products, reading post comments and retrieving AI answers with citations.
 
-For the 431 synchronous endpoints, pass the endpoint ID and parameters to `call`. For example, use `describe` with `{"ids":["app_store.apps.search"]}` to check the App Store search parameters and price for free. For the 62 asynchronous endpoints, use `describe` with `items` and your key to get a quote. Confirm the total before sending the quoted `call`, then use `read_more` with the job ID to check progress and collect results.
+For synchronous endpoints, pass the endpoint ID and parameters to `call`. For example, use `describe` with `{"ids":["app_store.apps.search"]}` to check the App Store search parameters and price for free. For asynchronous endpoints, use `describe` with `items` and your key to get a quote. Confirm the total before sending the quoted `call`, then use `read_more` with the job ID to check progress and collect results.
 
 | Tool | What it does | Cost |
 |---|---|---|
@@ -90,9 +90,9 @@ Every endpoint and its price: <https://dataxapi.com/apis/>. Recorded answers and
 - **按次付费，出错不收费。**每次结果写明扣了多少、还剩多少。`find`、`describe`、`account` 免费，前两个不用 Key。
 - **免费试用，最多 333 次，不用绑卡。**最低充 $10，余额不过期；支付宝、微信支付、银行卡都能付。
 
-[公开目录](https://dataxapi.com/zh/apis/)有 89 个平台、493 个接口，覆盖社交媒体、达人、广告、电商、搜索与 SEO、AI 搜索与 GEO、应用与点评、招聘与房产、AI 生图与视频。
+在[实时目录](https://dataxapi.com/zh/apis/?ref=gh-dataxapi-mcp)查商品价格、帖子评论、搜索结果和 AI 回答与引用，先看参数和单价，再调用。
 
-431 个同步接口用 `call` 直接调用。比如查 App Store 应用，先用 `describe` 传入 `{"ids":["app_store.apps.search"]}` 免费核对参数和价格。62 个异步接口要带 Key，用 `describe` 的 `items` 取得报价，确认总价后按报价里的 `call` 下单，再用任务编号和 `read_more` 查进度、取结果。
+同步接口用 `call` 直接调用。比如查 App Store 应用，先用 `describe` 传入 `{"ids":["app_store.apps.search"]}` 免费核对参数和价格。异步接口要带 Key，用 `describe` 的 `items` 取得报价，确认总价后按报价里的 `call` 下单，再用任务编号和 `read_more` 查进度、取结果。
 
 能直接连远程地址的客户端，用 `https://api.dataxapi.com/mcp?ch=readme` 加 `Authorization: Bearer <你的 Key>` 就行，不用装任何东西。只能启动本地服务的客户端，把上面那段 `mcpServers` 配置贴进去（Node 用 `npx -y @dataxapi/mcp`，Python 用 `uvx dataxapi-mcp`）。
 
