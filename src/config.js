@@ -4,6 +4,7 @@ import { VERSION } from './version.js';
 
 export const DEFAULT_MCP_URL = 'https://api.dataxapi.com/mcp';
 export const KEYS_URL = 'https://dataxapi.com/console/keys/?ref=dataxapi-mcp';
+const CHANNEL = /^[a-z0-9][a-z0-9._-]{0,39}$/;
 
 export class ConfigError extends Error {}
 
@@ -19,10 +20,17 @@ export function configFromEnv(env) {
   return { url, apiKey: (env.DATAXAPI_API_KEY ?? '').trim() || null };
 }
 
+export function sourceHeader(url, fallback = 'dataxapi-mcp-npm') {
+  if (url.origin !== 'https://api.dataxapi.com' || url.pathname !== '/mcp') return fallback;
+  const channels = url.searchParams.getAll('ch');
+  if (channels.length !== 1) return fallback;
+  return CHANNEL.test(channels[0]) ? `mcp.${channels[0]}` : fallback;
+}
+
 export function remoteHeaders(config) {
   return {
     'User-Agent': `dataxapi-mcp/${VERSION} node/${process.versions.node}`,
-    'X-Source': 'dataxapi-mcp-npm',
+    'X-Source': sourceHeader(config.url),
     ...(config.apiKey ? { Authorization: `Bearer ${config.apiKey}` } : {}),
   };
 }

@@ -19,6 +19,8 @@ from mcp.server.lowlevel import NotificationOptions, Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
 
+from ._headers import remote_headers
+
 __version__ = "0.1.2"
 DEFAULT_MCP_URL = "https://api.dataxapi.com/mcp"
 KEYS_URL = "https://dataxapi.com/console/keys/?ref=dataxapi-mcp-pypi"
@@ -40,9 +42,7 @@ def _error(text: str) -> types.CallToolResult:
 async def _serve() -> None:
     url = os.environ.get("DATAXAPI_MCP_URL", "").strip() or DEFAULT_MCP_URL
     key = os.environ.get("DATAXAPI_API_KEY", "").strip()
-    headers = {"User-Agent": f"dataxapi-mcp/{__version__} python", "X-Source": "dataxapi-mcp-pypi"}
-    if key:
-        headers["Authorization"] = f"Bearer {key}"
+    headers = remote_headers(url, key, __version__)
 
     async with AsyncExitStack() as stack:
         read, write, _ = await stack.enter_async_context(streamablehttp_client(url, headers=headers))
