@@ -1,6 +1,8 @@
 # DataXAPI MCP server
 
-让 Claude Code、Codex、Cursor、Cherry Studio 等客户端查小红书、抖音和公众号的公开内容。不用登录平台账号，抖音热搜榜每次 $0.002。[npm 本地桥](https://www.npmjs.com/package/@dataxapi/mcp) · [English](#english)
+让 Claude Code、Codex、Cursor、Cherry Studio 等客户端查小红书、抖音和公众号的公开内容。抖音热搜榜每次 $0.002。[npm 本地桥](https://www.npmjs.com/package/@dataxapi/mcp) · [English](#english)
+
+按次付费，调用失败不收费。符合条件的新账户注册可获 $0.10 试用额度，不用绑卡，支持支付宝、微信支付（电脑端）和银行卡充值。
 
 ## 接入
 

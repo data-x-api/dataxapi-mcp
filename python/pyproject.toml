@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dataxapi-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "DataXAPI 本地 MCP 桥，连接远程服务查抖音、小红书、公众号、视频号、TikTok、X 和电商数据、AI 回答与引用、搜索、SEO、应用评价、招聘房产，支持生图和生视频任务。DataXAPI stdio bridge for Claude, Cursor and other MCP clients. Douyin, Xiaohongshu (RedNote), WeChat, TikTok, X, e-commerce, AI answers, search, SEO, app reviews, jobs, real estate, image and video generation."
 readme = "README.md"
 requires-python = ">=3.10"
