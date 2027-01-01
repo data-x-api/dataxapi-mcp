@@ -19,7 +19,7 @@ from mcp.server.lowlevel import NotificationOptions, Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 DEFAULT_MCP_URL = "https://api.dataxapi.com/mcp"
 KEYS_URL = "https://dataxapi.com/console/keys/?ref=dataxapi-mcp-pypi"
 CALL_TIMEOUT_SECONDS = 180

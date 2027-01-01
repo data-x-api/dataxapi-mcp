@@ -1,6 +1,6 @@
 {
   "name": "@dataxapi/mcp",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "DataXAPI's MCP server on stdio for Claude Desktop, Cursor, Cherry Studio, Cline and other local MCP clients: public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, X, YouTube and more. Paid per call, errors are not charged. Forwards to https://api.dataxapi.com/mcp.",
   "type": "module",
   "bin": {

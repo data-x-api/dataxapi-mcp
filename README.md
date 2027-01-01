@@ -1,6 +1,8 @@
 # DataXAPI MCP server
 
-让 Claude Code、Codex、Cursor、Cherry Studio 等客户端查小红书、抖音和公众号的公开内容。先核对参数与价格，再决定是否调用。[npm 本地桥](https://www.npmjs.com/package/@dataxapi/mcp) · [English](#english)
+让 Claude Code、Codex、Cursor、Cherry Studio 等客户端查小红书、抖音和公众号的公开内容。抖音热搜榜每次 $0.002。[npm 本地桥](https://www.npmjs.com/package/@dataxapi/mcp) · [English](#english)
+
+按次付费，调用失败不收费。符合条件的新账户注册可获 $0.10 试用额度，不用绑卡，支持支付宝、微信支付（电脑端）和银行卡充值。
 
 ## 接入
 
@@ -26,55 +28,45 @@
 
 ## 中文
 
-### 怎么确认接好了，又不花钱？
+以下单价按 2027-01-01 [公开价目表](https://dataxapi.com/prices.json?ref=gh-dataxapi-mcp)计算。`find`、`describe` 查公开目录免费，真正取数要授权 DataXAPI。先让助手报预算，再允许它用 `call`。
 
-重启客户端，打开新对话，先只让助手查目录。
+### 给 AI Agent 用的社媒数据 MCP 有哪些？
 
-> 请列出 DataXAPI 的工具。仅用 describe 查看 xiaohongshu.notes.search、douyin.videos.search 和 wechat.posts.search 的参数与单价。不要调用 call，不要读取余额。
+DataXAPI MCP 能让 AI Agent 搜公开笔记、短视频和公众号文章，不用登录社媒平台。按关键词调用 `xiaohongshu.notes.search`、`douyin.videos.search` 或 `wechat.posts.search`，每个接口每页 $0.02。支持远程连接的客户端直接填上方地址，只支持 stdio 的才用本地桥。
 
-工具名应为 `find`、`describe`、`call`、`read_more`、`account`。能看到目录说明连接已建立。查公开目录不需要 Key，不能凭这一步判断付费调用权限。
+### 小红书 MCP 登录老是失效，有不用登录的吗？
+
+用 DataXAPI MCP 搜公开笔记能拿到标题、正文和链接，不用登录小红书，也不需要 Cookie。`xiaohongshu.notes.search` 每页 $0.02，传 `sort=latest` 可看最新笔记。遇到 401 先检查当前连接的 DataXAPI 授权。
+
+### Dify 或扣子里怎么接入小红书和抖音数据？
+
+Dify 和扣子可以接 DataXAPI 远程 MCP 来搜笔记和视频，不用登录小红书或抖音。`xiaohongshu.notes.search`、`douyin.videos.search` 按关键词各查一页，各 $0.02。Dify 在工作区的工具里添加 MCP，在 Custom Headers 填授权头。扣子创建私有 MCP 插件，服务认证选 API key，位置选 Header，填好 `Authorization` 再把插件添加到智能体。共用的专用 Key 先设限额。
+
+### Claude Code 怎么读小红书和公众号内容？
+
+Claude Code 连接 DataXAPI 后可以按链接读公开笔记和文章正文，不用登录小红书或微信。`xiaohongshu.notes.get` 按笔记 ID 或链接查，`wechat_mp.articles.get` 按文章长链接查，各 $0.02/篇。先把原文链接和取数上限一起给助手，授权头只填在配置里。
 
 ### AI Agent 怎么读取小红书、抖音和公众号的数据？
 
-给助手同一个词，比如「露营推车」。让它先用 `describe` 核对下面三个接口，等你确认预算再各查一页。公众号文章用 `wechat.posts.search` 并指定 `type=article`。请助手按平台、标题、原文链接整理，保留每次回执。
+DataXAPI 能让 AI Agent 用同一个词查三平台的公开作品并保留原文链接，不用登录平台账号。`xiaohongshu.notes.search`、`douyin.videos.search`、`wechat.posts.search` 每页各 $0.02，微信加 `type=article`，各一页合计 $0.06。
 
-```json
-{"ids":["xiaohongshu.notes.search","douyin.videos.search","wechat.posts.search"]}
-```
+> 搜「露营推车」，先用 describe 核对三个接口，等我确认再各取一页。列出平台、标题或文案、原文链接和每次实收，不翻页，不自动重试。
 
-### 小红书 MCP 登录老是失效怎么办，有不用登录的吗？
+### 接好 MCP 以后能问什么，怎么确认连通？
 
-查公开笔记无需登录小红书，也不用把浏览器 Cookie 给助手。DataXAPI 的付费查询需要自己的授权。遇到 401 时，确认当前连接用的是 OAuth 还是手填 Key，只更新正在用的那一项。
+DataXAPI MCP 可以列出抖音热搜词、名次和热度，不用登录抖音。先让助手用 `find` 查「抖音热榜」，再用 `describe` 查看 `douyin.trends.list`，默认热搜榜每次 $0.002。只查目录可验证连接，取榜单还需有效授权。
 
-### 怎么让 Cursor 通过 MCP 读公众号文章？
+### Cursor 怎么按公众号名称找历史文章？
 
-贴公开文章的长链接，让它先查 `wechat_mp.articles.get` 的参数。如果手里只有公众号名称，先 `wechat.accounts.search` 找到原始编号，再用 `wechat_mp.accounts.articles.list` 查文章链接，各步单独计价。
+Cursor 通过 DataXAPI 可以查公众号原始编号和公开文章链接，不用登录微信。先用 `wechat.accounts.search` 核对账号，再用 `wechat_mp.accounts.articles.list` 按编号分页，两步各 $0.02/页。
 
-### Claude Code 怎么抓取小红书和公众号内容？
+## 权限、重试与长结果
 
-配置远程连接后，让它先用 `find` 按需求找接口。只有笔记链接时查 `xiaohongshu.notes.get`，有公众号文章链接时查 `wechat_mp.articles.get`。不需要打开微信客户端。
+在客户端禁用 `call` 或设为每次询问，就能先核对参数与单价。`find` 和 `describe` 不需要 Key 就能查公开目录，读取账户和已保存结果需要权限。本地进程启动后断开时，检查客户端能否找到 `npx`，命令和参数要分开填。
 
-### 只想查价格，怎么避免 AI 直接下单？
+已有正文被截断时，把提示的 `result_id` 和最新 `offset` 一起传给 `read_more`，不必重新购买。平台下一页才要用 `cursor` 发新的 `call`，另行计费。
 
-在客户端把 `call` 设为每次询问，或者禁用它。`find`、`describe`、`read_more`、`account` 标记为只读，其中已保存的结果和账户信息仍有访问权限要求。`call` 会产生消费，不能把整个连接视为只读。公开内容接口不替你发帖、评论或私信。
-
-### 能看到工具，为什么还提示没有权限？
-
-先检查请求头有没有填在当前服务的 headers 里，或本地进程有没有读到 `DATAXAPI_API_KEY`。若已授权，核对 Key 的可用范围和预算。不要让助手打印 Key。
-
-### 本地服务一启动就断开，怎么查？
-
-确认客户端能找到 `npx`，命令和参数分开填，服务名没有重复。重启后重新列工具。可以直接连 HTTP 的客户端也可只配置上面的远程地址。
-
-### 结果只显示了一半，还要再买一次吗？
-
-已有正文被截断时，把响应提示的 `result_id` 和 `offset` 一起照抄给 `read_more`。每次都用最新提示的偏移量，省略它会从 0 开始读。要平台的下一页才用 `cursor` 发新的 `call`，下一页单独计费。
-
-### 怎么查豆包回答里的引用链接？
-
-用 `describe` 的 `items` 给 `doubao.answers.get` 询价，保存报价给出的 `idempotency_key`。确认总额后，原样发送报价给出的整条 `call`，保留首项的 `capability`、`quote_ref`、字符串 `max_price` 和 `idempotency_key`，不再附原查询参数。用 `read_more` 查看进度和结果，断线后也先查原任务。传任务编号或报价给出的幂等键，二选一。只把 `usage=cited` 的链接计作引用。
-
-普通 `call` 在首次请求前就要生成并保存 `idempotency_key`。丢失响应时，24 小时内用原键和相同参数重发。没有原键或回执时先核对调用记录，盲目重发可能再次扣费。
+普通请求在首次调用前保存 `idempotency_key`。断线后在 24 小时内用原键和相同参数重试。异步任务先用 `describe` 的 `items` 询价，确认总额后原样提交报价里的整条 `call`，用 `read_more` 查进度。查询 AI 回答时，只有 `usage=cited` 的链接算实际引用。
 
 [查看全部接口和单价](https://dataxapi.com/zh/apis/?ref=gh-dataxapi-mcp)
 
@@ -100,11 +92,7 @@ Two ways to connect: the hosted server directly (no install), or this package, f
 https://api.dataxapi.com/mcp?ch=readme
 ```
 
-Send `Authorization: Bearer <your key>`, or sign in with OAuth (ChatGPT, Claude). Claude Code:
-
-```bash
-claude mcp add --transport http --scope user dataxapi "https://api.dataxapi.com/mcp?ch=readme" --header "Authorization: Bearer $DATAXAPI_API_KEY"
-```
+Send `Authorization: Bearer <your key>`, or sign in with OAuth (ChatGPT, Claude). For Claude Code, use the [client setup guide](https://dataxapi.com/mcp/?ref=gh-dataxapi-mcp) and keep the key in the private connection settings.
 
 ## This package: the same server on stdio
 
@@ -135,7 +123,7 @@ Use the configuration format supported by your client. For web connectors, use t
 | Cline, Roo Code | MCP Servers → Configure → `cline_mcp_settings.json` |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
 | VS Code | `.vscode/mcp.json`, under `"servers"` |
-| Gemini CLI | `gemini extensions install https://github.com/data-x-api/dataxapi-mcp` |
+| Gemini CLI | [Gemini extension](https://github.com/data-x-api/dataxapi-mcp) |
 | Codex | `~/.codex/config.toml`: `[mcp_servers.dataxapi]` with `command = "npx"`, `args = ["-y", "@dataxapi/mcp"]`, `env = { DATAXAPI_API_KEY = "dx_..." }` |
 
 In Codex, the plugin [data-x-api/codex-dataxapi](https://github.com/data-x-api/codex-dataxapi) adds the hosted server and a skill in two commands, and signs in with OAuth instead of a key; DeepSeek Harness has [data-x-api/dsh-dataxapi](https://github.com/data-x-api/dsh-dataxapi).
@@ -164,13 +152,6 @@ Ask in plain words, for example:
 - “What has this keyword's Douyin search index done over the last 90 days?”
 
 Every endpoint and its price: <https://dataxapi.com/apis/?ref=gh-dataxapi-mcp>. Recorded answers and runnable scripts per platform: [douyin-api](https://github.com/data-x-api/douyin-api), [wechat-api](https://github.com/data-x-api/wechat-api).
-
-## Develop
-
-```bash
-npm install
-npm test   # starts the package over stdio against the hosted server with no key; spends nothing
-```
 
 ## License
 
