@@ -4,6 +4,22 @@
 
 按次付费，调用失败不收费。符合条件的新账户注册可获 $0.10 试用额度，不用绑卡，支持支付宝、微信支付（电脑端）和银行卡充值。
 
+<!-- recipes:start -->
+**一把 Key，从取数到出图和视频 · One key from data to creative**
+
+1. **[热门内容 → 原创封面](https://github.com/data-x-api/dataxapi/tree/main/examples/generation#xhs-to-covers)**　从小红书笔记、抖音视频或公众号文章提炼选题，用 Nano Banana Pro 做原创封面或参考图。商品图可用 Recraft 放大 2×，再抠成透明底 PNG。
+   Turn a popular Xiaohongshu, Douyin or WeChat topic into an original cover with Nano Banana Pro. For products, upscale 2× with Recraft before removing the background.
+2. **[商品主图或口播 → 5 秒竖屏短片](https://github.com/data-x-api/dataxapi/tree/main/examples/generation#viral-to-seedance)**　取 1688、抖音商品主图，或用视频号、抖音口播转写稿，交给 Seedance 生成 9:16 带货视频。其他风格可查 Grok 1.5、Muse 2.0。
+   Use a 1688 or Douyin product photo or a WeChat Channels or Douyin transcript to make a 5-second vertical video with Seedance. Explore Grok 1.5 or Muse 2.0 for other styles.
+
+直接传有权使用的 HTTPS 图片，无需切换平台或自建图床。取数另计，每步生成先询价，确认后按限价提交，失败项不扣费。
+Use authorized HTTPS images directly, without switching services or hosting files. Data calls are separate. Quote first, then confirm with a spending cap. Failed items are free.
+
+未指定模型时，竖屏短片用 Seedance，原创封面用 Nano Banana Pro（`version=pro`），轻量出图用 GPT Image，抠图和放大用 Recraft。用 `find` 查其他型号，`describe` 传 `items` 看整单价。确认后才用 `call` 提交，断线用 `read_more` 查原单。
+
+Use `find` for other models, including GPT Image for low-cost drafts. Quote with `describe` and `items`. Confirm before `call`, and resume with `read_more`.
+<!-- recipes:end -->
+
 ## 接入
 
 支持 Streamable HTTP 的客户端可直接连接 `https://api.dataxapi.com/mcp?ch=readme`。有 OAuth 登录入口时按提示授权，手填请求头时用 `Authorization: Bearer YOUR_KEY`。请在客户端的私密配置里替换 `YOUR_KEY`，不要贴进对话或提交到仓库。

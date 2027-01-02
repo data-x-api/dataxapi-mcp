@@ -1,7 +1,7 @@
 {
   "name": "@dataxapi/mcp",
   "version": "0.1.2",
-  "description": "DataXAPI's MCP server on stdio for Claude Desktop, Cursor, Cherry Studio, Cline and other local MCP clients: public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, X, YouTube and more. Paid per call, errors are not charged. Forwards to https://api.dataxapi.com/mcp.",
+  "description": "DataXAPI 本地 MCP 桥，查小红书、抖音、公众号、视频号和电商数据。同一把 Key 用 Nano Banana Pro 做封面，用 Seedance 做竖屏视频。DataXAPI stdio bridge for Claude, Cursor and other MCP clients. Social data, products, AI answers, search, SEO, AI image and video generation.",
   "type": "module",
   "bin": {
     "dataxapi-mcp": "./src/bin.js"
@@ -42,7 +42,11 @@
     "抖音",
     "小红书",
     "公众号",
-    "视频号"
+    "视频号",
+    "ai image generation",
+    "ai video generation",
+    "seedance",
+    "nano banana pro"
   ],
   "author": {
     "name": "DataXAPI",
